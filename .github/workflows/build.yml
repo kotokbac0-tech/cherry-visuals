@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o cherry.zip -d cherry
+      - run: unzip -o "cherry (1).zip" -d cherry
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,3 +19,4 @@ jobs:
         with:
           name: cherry-visuals-jar
           path: cherry/build/libs/*.jar
+      
