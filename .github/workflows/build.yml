@@ -5,7 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "cherry (1).zip" -d cherry
+        with:
+          fetch-depth: 0
+      - run: |
+          zip=$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -m1 zip)
+          unzip -o "$zip" -d cherry
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,4 +23,3 @@ jobs:
         with:
           name: cherry-visuals-jar
           path: cherry/build/libs/*.jar
-      
